@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bé khám phá thế giới giác quan</title>
+<style>
+:root{--ink:#263653;--pink:#ff8da7;--yellow:#ffd86b;--blue:#8ed8f5;--green:#9be2b0;--purple:#c8b4ff;--cream:#fffaf0}
+*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#e9f8ff,#fff4f7 55%,#fff8df);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}.top{position:sticky;top:0;z-index:5;background:#ffffffdf;backdrop-filter:blur(10px);padding:10px 4%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px #52608016}
+.logo{font-weight:900;font-size:clamp(17px,3vw,24px);color:#5265a8}.stats{display:flex;gap:9px;align-items:center}.pill{background:#fff1bd;padding:8px 13px;border-radius:30px;font-weight:800}
+main{max-width:1120px;margin:auto;padding:22px 18px 60px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;background:linear-gradient(120deg,#fff,#e8f8ff);border:3px solid white;border-radius:30px;padding:clamp(20px,4vw,42px);box-shadow:0 14px 35px #6d8cb31b;overflow:hidden}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:8px 0 14px;color:#5265a8}.hero p{font-size:18px;line-height:1.55}.tag{display:inline-block;background:#ffebad;padding:7px 13px;border-radius:20px;font-weight:800}.mascot{font-size:clamp(100px,18vw,175px);text-align:center;filter:drop-shadow(0 12px 7px #52608022);animation:bob 3s infinite ease-in-out}@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+.btn{padding:12px 19px;border-radius:16px;background:#6879c5;color:white;font-weight:900;box-shadow:0 5px 0 #4b5899;transition:.15s}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #4b5899}.btn.alt{background:#ff9db0;box-shadow:0 5px 0 #d96f89}.btn.green{background:#64bd8b;box-shadow:0 5px 0 #3b9664}.section{margin-top:30px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.section h2{font-size:clamp(23px,4vw,32px);margin:0 0 7px;color:#5265a8}.muted{color:#68748b;line-height:1.5}.sense-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-top:16px}
+.sense{background:white;border:3px solid transparent;border-radius:22px;padding:14px 8px;text-align:center;box-shadow:0 8px 20px #53608014;transition:.2s}.sense:hover,.sense:focus{transform:translateY(-5px);border-color:#ffcf69}.sense .emoji{font-size:clamp(42px,7vw,66px);display:block}.sense b{display:block;margin-top:7px;font-size:17px}.sense small{display:block;color:#738099;margin-top:4px}
+.panel{background:white;border-radius:26px;padding:20px;box-shadow:0 10px 28px #53608013;margin-top:17px;min-height:185px}.detail{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}.bigemoji{font-size:105px;text-align:center;background:#f3f7ff;border-radius:22px;padding:12px}.detail h3{font-size:25px;margin:0 0 8px}.detail p{line-height:1.6;margin:6px 0}.sound{background:#fff0c4;color:#78550a;padding:9px 13px;border-radius:14px;font-weight:800;margin-top:8px}
+.activity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.activity{background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 22px #53608013}.activity .art{font-size:48px}.activity h3{margin:8px 0}.activity p{color:#69758a;line-height:1.45;min-height:44px}.activity button{width:100%}
+.game{display:none}.game.active{display:block}.choices{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.choice{padding:12px 17px;border:2px solid #dfe6f5;border-radius:15px;background:#f8faff;font-weight:800}.choice:hover{border-color:#8191da}.choice.correct{background:#dff8e8;border-color:#65c68b}.choice.wrong{background:#ffe3e8;border-color:#ff91a7}
+.feedback{min-height:28px;font-weight:900;margin-top:10px}.dropzone{border:3px dashed #b5c3e7;border-radius:18px;padding:18px;min-height:75px;background:#f8faff}.dragitem{display:inline-block;background:#ffefbd;padding:10px 14px;margin:5px;border-radius:12px;font-weight:900;cursor:grab}.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.paircol{display:grid;gap:8px}.paircol button{min-height:58px}.obstacle{background:linear-gradient(120deg,#eaf8ff,#fff3e3);border-radius:20px;padding:18px}.progress{height:12px;background:#e9edf7;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#7bd5a0,#ffcf69);transition:.3s}
+.badges{display:flex;gap:12px;flex-wrap:wrap}.badge{background:#fff6d8;border-radius:18px;padding:13px;text-align:center;min-width:105px}.badge span{font-size:35px;display:block}.badge.lock{filter:grayscale(1);opacity:.45}
+.footer{text-align:center;color:#7d879b;margin-top:35px;font-size:13px}
+@media(max-width:720px){.hero{grid-template-columns:1fr;text-align:center}.mascot{grid-row:1}.sense-grid{grid-template-columns:repeat(3,1fr)}.activity-grid{grid-template-columns:1fr}.detail{grid-template-columns:1fr}.bigemoji{font-size:75px}.stats{gap:5px}.pill{padding:7px 9px;font-size:13px}}
+@media(max-width:400px){.sense-grid{grid-template-columns:repeat(2,1fr)}}
+
+.home-nav{background:#eef1ff;color:#5265a8;padding:9px 13px;border-radius:14px;font-weight:900}
+.landing{min-height:100vh;padding:clamp(15px,4vw,48px);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 15% 15%,#fff1b9 0 8%,transparent 9%),radial-gradient(circle at 88% 80%,#d9f7e6 0 12%,transparent 13%),linear-gradient(135deg,#dff5ff,#fff0f5 55%,#fff7d9)}
+.landing-card{width:min(1100px,100%);background:#ffffffed;border:5px solid white;border-radius:34px;box-shadow:0 24px 60px #53608024;overflow:hidden}
+.landing-top,.landing-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:17px 25px;font-weight:900;color:#6877b7}
+.landing-top{border-bottom:2px dashed #e9eafa}
+.landing-content{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:15px;padding:clamp(22px,5vw,55px)}
+.landing-copy h1{font-size:clamp(38px,6.5vw,70px);line-height:.98;letter-spacing:-2px;color:#5669b3;margin:18px 0}
+.landing-copy h1 em{font-style:normal;color:#ff8da7}
+.landing-copy p{font-size:clamp(16px,2vw,20px);line-height:1.65;color:#66718a;max-width:520px}
+.welcome{display:inline-block;background:#fff0bb;color:#916d22;padding:10px 15px;border-radius:25px;font-weight:900}
+.start-btn{font-size:20px;padding:16px 25px;margin-top:13px;background:#ff91a9;box-shadow:0 6px 0 #d76d88}
+.landing-note{margin-top:18px;color:#7c86a0;font-weight:800}
+.landing-scene{position:relative;min-height:330px;border-radius:28px;background:linear-gradient(#bceaff 0 65%,#b9e9a9 65%);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 -12px 0 #94d58d}
+.bunny{font-size:clamp(115px,17vw,185px);z-index:2;filter:drop-shadow(0 12px 5px #53608025);animation:bob 3s infinite ease-in-out}
+.sun{position:absolute;right:25px;top:16px;font-size:45px}.cloud{position:absolute;font-size:40px;opacity:.85}.cloud1{top:45px;left:24px}.cloud2{top:95px;right:35px}.rainbow{position:absolute;top:45px;left:38%;font-size:65px;opacity:.8}.flowers{position:absolute;bottom:13px;left:12px;font-size:36px}.scene-label{position:absolute;bottom:15px;right:15px;background:white;padding:9px 13px;border-radius:15px;font-weight:900;color:#6271b5;z-index:3}
+.landing-bottom{background:#f8f8ff;border-top:2px dashed #e9eafa}
+@media(max-width:720px){.landing-content{grid-template-columns:1fr}.landing-scene{min-height:250px;grid-row:1}.landing-top{font-size:12px}.landing-bottom{font-size:12px}.home-nav{font-size:12px;padding:8px}.top{gap:7px;flex-wrap:wrap}}
+
+
+.main-nav{display:flex;gap:7px;flex-wrap:wrap}.main-nav button{background:#f0f2ff;color:#5669ad;padding:9px 12px;border-radius:13px;font-weight:900}.main-nav button.active{background:#6879c5;color:white}
+.screen{animation:fadeIn .3s ease}@keyframes fadeIn{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
+.model-wrap{display:grid;grid-template-columns:minmax(260px,1fr) minmax(230px,.8fr);gap:18px;background:linear-gradient(135deg,#eefaff,#fff5f7);padding:18px;border-radius:26px;border:2px solid white;box-shadow:0 10px 25px #53608012}
+.body-model{display:flex;justify-content:center;align-items:center;min-height:390px}.body-model svg{width:min(100%,350px);height:auto;overflow:visible}
+.hotspot{cursor:pointer}.hotspot circle:first-child{fill:#fff3a6;fill-opacity:.18;stroke:#ffb84e;stroke-width:2;stroke-dasharray:4 4}.hotspot .pulse{fill:none;stroke:#ff9b55;stroke-width:3;opacity:.8;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s infinite}
+.hotspot:hover circle:first-child,.hotspot.selected circle:first-child{fill:#ffe17c;fill-opacity:.65;stroke:#ff7c61;stroke-width:4}
+.hotspot.selected{transform-box:fill-box;transform-origin:center;animation:pop .45s ease}
+@keyframes pulse{50%{transform:scale(1.2);opacity:.25}}@keyframes pop{50%{transform:scale(1.3)}}
+.model-info{align-self:center;background:white;border-radius:22px;padding:20px;min-height:220px;box-shadow:0 6px 18px #53608012}.model-info h3{font-size:24px;color:#5265a8;margin:5px 0}.model-info p{line-height:1.6;color:#68748b}.model-info .bigemoji{font-size:88px;padding:4px;background:transparent;animation:zoomPart .55s cubic-bezier(.2,.9,.3,1.2)}@keyframes zoomPart{0%{transform:scale(.35);opacity:.25}75%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+.next-row{display:flex;justify-content:center;margin:25px 0}.race-track{background:#f0f9ff;padding:17px;border-radius:18px;margin:15px 0}.track-icons{font-size:clamp(22px,5vw,38px);white-space:nowrap;overflow:hidden;margin-bottom:12px}
+@media(max-width:760px){.top{justify-content:center}.main-nav{order:4;width:100%;justify-content:center}.model-wrap{grid-template-columns:1fr}.body-model{min-height:300px}.model-info{min-height:unset}}
+
+ 
+.music-btn{background:#fff0c4;color:#795b18;padding:9px 12px;border-radius:14px;font-weight:900}
+.hotspot{cursor:pointer;outline:none}.hotspot circle:first-child{fill:#ffe17c;fill-opacity:.08;stroke:#ffb84e;stroke-width:2;stroke-dasharray:4 4}.hotspot .pulse{fill:none;stroke:#ff9b55;stroke-width:3;opacity:.7;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s infinite}
+.hotspot:hover circle:first-child,.hotspot.selected circle:first-child{fill:#ffe17c;fill-opacity:.55;stroke:#ff765e;stroke-width:4}
+.hotspot.selected{transform-box:fill-box;transform-origin:center;animation:pop .45s ease}
+.model-info .bigemoji{font-size:88px;padding:4px;background:transparent;animation:zoomPart .55s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes zoomPart{0%{transform:scale(.35);opacity:.2}75%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+
+
+.login-overlay{position:fixed;inset:0;z-index:20;background:linear-gradient(135deg,#dff5ffed,#fff0f5ed);display:flex;align-items:center;justify-content:center;padding:18px}
+.login-card{width:min(440px,100%);background:white;border:4px solid #fff;border-radius:28px;padding:28px;box-shadow:0 20px 55px #53608030;text-align:center}
+.login-card h2{color:#5669b3;font-size:30px;margin:8px 0}.login-card p{color:#6c7890;line-height:1.5}
+.login-card input{width:100%;padding:13px 15px;border:2px solid #dfe6f5;border-radius:14px;font:inherit;margin:7px 0 12px;outline:none}
+.login-card input:focus{border-color:#8292dc}.login-error{min-height:25px;color:#d45c78;font-weight:800}
+.match-board{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.match-column{display:grid;gap:9px;align-content:start}
+.match-column h4{margin:0;text-align:center;color:#596bad}
+.match-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:116px!important;padding:8px!important;border:3px solid #e3e9fa!important;background:linear-gradient(145deg,#fff,#f5f8ff)!important;border-radius:18px!important}
+.match-card .picture{font-size:clamp(38px,6vw,54px);line-height:1.15;display:block;filter:drop-shadow(0 3px 2px #53608018)}
+.match-card .picture-caption{font-size:14px;font-weight:900;color:#5265a8;line-height:1.2}
+.match-card.correct{background:#e4f8eb!important;border-color:#65c68b!important}
+.match-column{min-width:0}
+@media(max-width:520px){.match-card{min-height:100px!important}.match-card .picture{font-size:40px}.match-card .picture-caption{font-size:12px}}
+
+.match-column button{min-height:65px;white-space:normal;line-height:1.35}
+@media(max-width:520px){.match-board{gap:8px}.match-column button{padding:9px 5px;font-size:13px}}
+</style></head>
+<body>
+
+
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-card">
+    <div style="font-size:58px">🐰📚</div>
+    <span class="welcome">GÓC HỌC TẬP CỦA BÉ</span>
+    <h2>Xin chào nhà thám hiểm!</h2>
+    <p>Nhập tên của em và mật khẩu lớp học để bắt đầu chuyến khám phá nhé.</p>
+    <input id="studentName" type="text" maxlength="30" placeholder="Tên học sinh">
+    <input id="studentPin" type="password" inputmode="numeric" maxlength="4" placeholder="Mật khẩu gồm 4 số">
+    <div class="login-error" id="loginError"></div>
+    <button class="btn start-btn" style="width:100%" onclick="loginStudent()">ĐĂNG NHẬP 🚀</button>
+    <p style="font-size:12px;margin-bottom:0">Mật khẩu lớp học: 1111</p>
+  </div>
+</div>
+<section id="landing" class="landing" style="display:none">
+  <div class="landing-card">
+    <div class="landing-top"><span>🌈 THẾ GIỚI DIỆU KỲ</span><span>📚 KHOA HỌC VÀ CUỘC SỐNG · LỚP 1</span></div>
+    <div class="landing-content">
+      <div class="landing-copy">
+        <div class="welcome" id="welcomeText">✨ Xin chào các bạn nhỏ!</div>
+        <h1>NHÀ THÁM HIỂM<br><em>GIÁC QUAN</em></h1>
+        <p>Cùng Thỏ Bông bước vào chuyến phiêu lưu khám phá thế giới bằng đôi mắt, đôi tai, chiếc mũi, chiếc lưỡi và làn da nhé!</p>
+        <button class="btn start-btn" onclick="startLesson()">BẮT ĐẦU HỌC <span>🚀</span></button>
+        <div class="landing-note">🎮 Học vui · Chơi thú vị · Nhận huy hiệu</div>
+      </div>
+      <div class="landing-scene">
+        <div class="sun">☀️</div><div class="cloud cloud1">☁️</div><div class="cloud cloud2">☁️</div>
+        <div class="rainbow">🌈</div><div class="bunny">🐰</div>
+        <div class="flowers">🌼 🌷 🌻</div>
+        <div class="scene-label">Thỏ Bông chờ bạn đó!</div>
+      </div>
+    </div>
+    <div class="landing-bottom"><span>⭐ Khám phá 5 giác quan</span><span>💛 Mỗi ngày một điều hay</span><span>🏆 Chinh phục thử thách</span></div>
+  </div>
+</section>
+
+<div id="learningSite" style="display:none">
+<header class="top">
+  <button class="home-nav" onclick="goHome()">🏠 Trang chủ</button>
+  <div class="logo">🌈 Bé vui khám phá</div>
+  <nav class="main-nav">
+    <button onclick="showPage('lesson')" id="nav-lesson">📖 Bài học</button>
+    <button onclick="showPage('games')" id="nav-games">🎮 Trò chơi</button>
+    <button onclick="showPage('challenge')" id="nav-challenge">🏆 Thử thách</button>
+  </nav>
+  <div class="stats"><button class="music-btn" id="musicToggle" onclick="toggleMusic()">🎵 Bật nhạc</button><div class="pill">⭐ <span id="score">0</span> sao</div></div>
+</header>
+<main>
+  <section class="screen" id="page-lesson">
+    <section class="hero"><div><span class="tag">📖 BÀI HỌC</span><h1>Khám phá 5 giác quan</h1><p>Thỏ Bông mời bạn tìm hiểu những bộ phận giúp chúng ta nhìn, nghe, ngửi, nếm và cảm nhận khi chạm vào đồ vật.</p></div><div class="mascot">🐰</div></section>
+    <section class="section">
+      <h2>🧍 Chạm vào mô hình cơ thể</h2>
+      <p class="muted">Hãy chạm vào mắt, tai, mũi, miệng hoặc bàn tay trên mô hình. Bộ phận được chọn sẽ phóng to và phát sáng!</p>
+      <div class="model-wrap">
+        <div class="body-model">
+          <svg viewBox="0 0 380 470" role="img" aria-label="Mô hình bạn nhỏ, chạm vào các vùng sáng để tìm hiểu giác quan">
+            <defs>
+              <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe1c4"/><stop offset="1" stop-color="#e8a77e"/></linearGradient>
+              <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5e5f4"/><stop offset="1" stop-color="#6385d5"/></linearGradient>
+              <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4a3b35"/><stop offset="1" stop-color="#202d42"/></linearGradient>
+              <filter id="personShadow"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#526080" flood-opacity=".18"/></filter>
+            </defs>
+            <!-- legs and shoes -->
+            <path d="M143 374 Q143 414 132 448 L169 451 L185 389Z" fill="#526b9e"/>
+            <path d="M198 389 L213 451 L250 448 Q237 414 238 374Z" fill="#526b9e"/>
+            <path d="M129 445 Q151 440 174 449 Q181 458 171 465 L123 465 Q116 457 129 445Z" fill="#fff" stroke="#d5dced" stroke-width="2"/>
+            <path d="M211 449 Q234 440 253 445 Q264 457 253 465 L207 465 Q199 458 211 449Z" fill="#fff" stroke="#d5dced" stroke-width="2"/>
+            <!-- body -->
+            <path d="M119 215 Q155 196 190 205 Q228 196 261 215 Q280 269 267 386 Q190 406 113 386 Q100 269 119 215Z" fill="url(#shirt)" stroke="#5676b6" stroke-width="3" filter="url(#personShadow)"/>
+            <path d="M160 208 Q190 235 220 208" fill="none" stroke="#f6fbff" stroke-width="8" stroke-linecap="round"/>
+            <path d="M165 190 L165 218 Q190 236 215 218 L215 190Z" fill="url(#skin)"/>
+            <!-- arms -->
+            <path d="M120 231 Q94 250 83 294 Q77 322 64 346" fill="none" stroke="url(#skin)" stroke-width="29" stroke-linecap="round"/>
+            <path d="M260 231 Q286 250 298 294 Q305 319 316 341" fill="none" stroke="url(#skin)" stroke-width="29" stroke-linecap="round"/>
+            <!-- left hand -->
+            <path d="M64 341 Q47 342 46 359 L48 376 Q52 385 60 380 L64 367 L67 384 Q73 391 79 382 L79 365 L84 379 Q93 384 97 374 Q99 361 86 350Z" fill="url(#skin)" stroke="#cf9677" stroke-width="2"/>
+            <!-- right hand -->
+            <path d="M316 337 Q333 337 337 353 L337 370 Q333 382 325 376 L320 362 L317 381 Q310 388 304 379 L305 362 L299 375 Q290 380 286 369 Q285 355 298 345Z" fill="url(#skin)" stroke="#cf9677" stroke-width="2"/>
+            <!-- ears -->
+            <ellipse cx="102" cy="132" rx="22" ry="32" fill="url(#skin)" stroke="#c88d70" stroke-width="3"/>
+            <ellipse cx="278" cy="132" rx="22" ry="32" fill="url(#skin)" stroke="#c88d70" stroke-width="3"/>
+            <path d="M100 116 Q114 132 101 150 M280 116 Q266 132 279 150" fill="none" stroke="#d18e78" stroke-width="4" stroke-linecap="round"/>
+            <!-- face -->
+            <path d="M108 115 Q109 51 190 47 Q271 51 272 115 L265 166 Q250 210 190 220 Q130 210 115 166Z" fill="url(#skin)" stroke="#c88d70" stroke-width="3" filter="url(#personShadow)"/>
+            <!-- hair -->
+            <path d="M105 129 Q82 66 139 35 Q183 10 229 32 Q286 55 276 132 Q260 110 245 96 Q225 114 205 101 Q181 91 164 108 Q137 127 105 129Z" fill="url(#hair)"/>
+            <path d="M119 91 Q139 72 158 91 Q173 106 187 89 Q205 70 224 90 Q240 105 258 91" fill="none" stroke="#675149" stroke-width="8" stroke-linecap="round"/>
+            <!-- eyebrows and eyes -->
+            <path d="M130 119 Q146 109 162 119 M218 119 Q234 109 250 119" fill="none" stroke="#5b4036" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="146" cy="139" rx="12" ry="16" fill="#fff"/><ellipse cx="234" cy="139" rx="12" ry="16" fill="#fff"/>
+            <ellipse cx="149" cy="141" rx="6" ry="9" fill="#4d7891"/><ellipse cx="231" cy="141" rx="6" ry="9" fill="#4d7891"/>
+            <circle cx="151" cy="138" r="2.8" fill="#fff"/><circle cx="233" cy="138" r="2.8" fill="#fff"/>
+            <path d="M190 145 Q181 166 190 169 Q196 172 201 167" fill="none" stroke="#c78c72" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="190" cy="179" rx="5" ry="3.5" fill="#d88983"/>
+            <path d="M170 196 Q190 210 210 196" fill="none" stroke="#a94f60" stroke-width="4" stroke-linecap="round"/>
+            <path d="M177 198 Q190 203 203 198" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="133" cy="177" rx="12" ry="6" fill="#f49b99" opacity=".35"/><ellipse cx="247" cy="177" rx="12" ry="6" fill="#f49b99" opacity=".35"/>
+            <!-- invisible generous touch targets with glow -->
+            <g class="hotspot" data-sense="0" onclick="tapModel(0)"><circle cx="146" cy="140" r="28"/><circle class="pulse" cx="146" cy="140" r="33"/></g>
+            <g class="hotspot" data-sense="1" onclick="tapModel(1)"><circle cx="278" cy="132" r="26"/><circle class="pulse" cx="278" cy="132" r="31"/></g>
+            <g class="hotspot" data-sense="2" onclick="tapModel(2)"><circle cx="190" cy="179" r="22"/><circle class="pulse" cx="190" cy="179" r="27"/></g>
+            <g class="hotspot" data-sense="3" onclick="tapModel(3)"><circle cx="190" cy="198" r="23"/><circle class="pulse" cx="190" cy="198" r="28"/></g>
+            <g class="hotspot" data-sense="4" onclick="tapModel(4)"><circle cx="316" cy="354" r="30"/><circle class="pulse" cx="316" cy="354" r="35"/></g>
+          </svg>
+        </div>
+        <div class="model-info" id="modelInfo"><div class="bigemoji">👆</div><h3>Chạm vào một giác quan</h3><p>Bộ phận được chọn sẽ phóng to và phát sáng. Thỏ Bông sẽ giải thích giác quan đó giúp chúng ta làm gì.</p></div>
+      </div>
+    </section>
+    <section class="section"><h2>🌼 Khám phá qua tình huống trong bài</h2><p class="muted">Quan sát các ví dụ trong tranh sách giáo khoa.</p>
+      <div class="activity-grid">
+        <article class="activity"><div class="art">🌹👀</div><h3>Ngắm hoa hồng</h3><p>Đôi mắt giúp bạn nhỏ nhìn thấy hoa hồng đỏ.</p><button class="btn alt" onclick="say('Đôi mắt giúp bạn nhỏ nhìn thấy hoa hồng đỏ.')">🔊 Nghe</button></article>
+        <article class="activity"><div class="art">🌹👃</div><h3>Ngửi hương hoa</h3><p>Cái mũi giúp bạn nhỏ cảm nhận hương thơm của hoa.</p><button class="btn alt" onclick="say('Cái mũi giúp bạn nhỏ cảm nhận hương thơm của hoa.')">🔊 Nghe</button></article>
+        <article class="activity"><div class="art">🐈✋</div><h3>Vuốt ve mèo</h3><p>Làn da cảm nhận bộ lông mèo mềm mại.</p><button class="btn alt" onclick="say('Làn da cảm nhận bộ lông mềm mại của chú mèo.')">🔊 Nghe</button></article>
+        <article class="activity"><div class="art">🍉👅</div><h3>Nếm dưa hấu</h3><p>Lưỡi giúp bạn nhỏ cảm nhận vị ngọt của dưa hấu.</p><button class="btn alt" onclick="say('Lưỡi giúp bạn nhỏ cảm nhận vị ngọt của dưa hấu.')">🔊 Nghe</button></article>
+        <article class="activity"><div class="art">🐦👂</div><h3>Nghe chim hót</h3><p>Đôi tai giúp bạn nhỏ nghe tiếng chim hót.</p><button class="btn alt" onclick="say('Đôi tai giúp bạn nhỏ nghe tiếng chim hót.')">🔊 Nghe</button></article>
+      </div>
+    </section>
+    <div class="next-row"><button class="btn" onclick="showPage('games')">Đã học xong – đến khu trò chơi ➜</button></div>
+  </section>
+
+  <section class="screen" id="page-games" style="display:none">
+    <section class="hero"><div><span class="tag">🎮 KHU VUI CHƠI</span><h1>Chơi để nhớ thật lâu!</h1><p>Thử sức với những trò chơi nhỏ về các giác quan. Mỗi câu trả lời đúng giúp bạn nhận thêm sao.</p></div><div class="mascot">🧩</div></section>
+    <div class="activity-grid">
+      <article class="activity"><div class="art">🧠</div><h3>Trò chơi 1: Chọn đúng giác quan</h3><p>Quan sát tình huống và chọn giác quan phù hợp.</p><button class="btn" onclick="openGame('quiz')">Chơi trò 1</button></article>
+      <article class="activity"><div class="art">🧺</div><h3>Trò chơi 2: Ghép đôi bí mật</h3><p>Nối mỗi giác quan với chức năng phù hợp của nó.</p><button class="btn green" onclick="openGame('match')">Chơi trò 2</button></article>
+      <article class="activity"><div class="art">🔔</div><h3>Trò chơi 3: Tai thính đoán tài</h3><p>Nghe âm thanh gợi ý rồi đoán xem âm thanh phát ra từ đâu.</p><button class="btn alt" onclick="openGame('soundGame')">Chơi trò 3</button></article>
+    </div>
+    <div class="panel game" id="quiz"><div class="section-head"><h3>🧠 Chọn đúng giác quan</h3><button class="choice" onclick="closeGames()">Đóng ✕</button></div><div class="progress"><span id="qbar"></span></div><h3 id="qtext"></h3><div class="choices" id="qchoices"></div><div class="feedback" id="qfeedback"></div></div>
+    <div class="panel game" id="match"><div class="section-head"><h3>🧺 Ghép đôi bí mật</h3><button class="choice" onclick="closeGames()">Đóng ✕</button></div><p>Nhìn hình bên trái, rồi chọn bức tranh bên phải có liên quan nhé! Hai cột được xáo trộn mỗi lần chơi.</p>
+      <div class="match-board">
+        <div class="match-column"><h4>🧍 GIÁC QUAN</h4><div class="paircol" id="leftPairs"></div></div>
+        <div class="match-column"><h4>✨ CHỨC NĂNG</h4><div class="paircol" id="rightPairs"></div></div>
+      </div><div class="feedback" id="mfeedback"></div></div>
+    <div class="panel game" id="soundGame"><div class="section-head"><h3>🔔 Tai thính đoán tài</h3><button class="choice" onclick="closeGames()">Đóng ✕</button></div>
+      <p>Nhấn nút loa để nghe, sau đó chọn bức tranh đúng nhé!</p>
+      <div style="text-align:center;margin:18px"><button class="btn alt" onclick="playSoundClue()">🔊 Nghe âm thanh</button></div>
+      <div class="progress"><span id="soundBar"></span></div><h3 id="soundQuestion">Âm thanh vừa nghe là gì?</h3>
+      <div class="choices" id="soundChoices"></div><div class="feedback" id="soundFeedback"></div>
+    </div>
+    <div class="next-row"><button class="btn alt" onclick="showPage('challenge')">Sẵn sàng vào thử thách? ➜</button></div>
+  </section>
+
+  <section class="screen" id="page-challenge" style="display:none">
+    <section class="hero"><div><span class="tag">🏆 THỬ THÁCH ĐẶC BIỆT</span><h1>Đường đua giác quan</h1><p>Thỏ Bông cần bạn giúp vượt qua 5 chặng đường. Mỗi chặng có một tình huống khác nhau, không lặp lại câu hỏi ở khu trò chơi!</p></div><div class="mascot">🐰🏁</div></section>
+    <div class="panel">
+      <div class="section-head"><h3>🌳 Hành trình vượt chướng ngại vật</h3><span class="pill">⭐ <span id="challengeScore">0</span> sao ở thử thách</span></div>
+      <div class="race-track"><div class="track-icons">🐰　🌷　🪵　🌉　🌳　🏁</div><div class="progress"><span id="rbar"></span></div><p id="raceStep">Chặng 1/5 – Thỏ Bông bắt đầu hành trình!</p></div>
+      <h3 id="rtext">Sẵn sàng chưa?</h3><div class="choices" id="rchoices"></div><div class="feedback" id="rfeedback"></div>
+      <button class="btn" id="startRace" onclick="startRace()">Bắt đầu thử thách 🚀</button>
+    </div>
+    <section class="section"><h2>🎖️ Huy hiệu của em</h2><div class="badges">
+      <div class="badge lock" id="b1"><span>👀</span><b>Mắt tinh</b></div><div class="badge lock" id="b2"><span>👂</span><b>Tai thính</b></div><div class="badge lock" id="b3"><span>🧠</span><b>Bé thông thái</b></div><div class="badge lock" id="b4"><span>🏆</span><b>Nhà thám hiểm</b></div>
+    </div></section>
+    <div class="next-row"><button class="btn" onclick="showPage('lesson')">↶ Ôn lại bài học</button></div>
+  </section>
+</main>
+</div><!-- /learningSite -->
+<script>
+let score=0,quizIndex=0,selectedLeft=null,matched=[],raceIndex=0,raceStarted=false,soundIndex=0,soundAnswered=false;
+function loginStudent(){
+ const name=document.getElementById('studentName').value.trim();
+ const pin=document.getElementById('studentPin').value.trim();
+ const err=document.getElementById('loginError');
+ if(!name){err.textContent='Em hãy nhập tên trước nhé!';return}
+ if(pin!=='1111'){err.textContent='Mật khẩu chưa đúng. Em thử nhập lại nhé!';return}
+ document.getElementById('loginOverlay').style.display='none';
+ document.getElementById('landing').style.display='flex';
+ document.getElementById('welcomeText').textContent='✨ Xin chào '+name+'!';
+}
+
+const senseData=[
+ {emoji:'👁️',name:'Thị giác – Đôi mắt',desc:'Đôi mắt giúp chúng ta nhìn thấy mọi vật, nhận biết màu sắc, hình dạng và khoảng cách.',voice:'Đôi mắt giúp chúng ta nhìn thấy mọi vật xung quanh.'},
+ {emoji:'👂',name:'Thính giác – Đôi tai',desc:'Đôi tai giúp chúng ta nghe âm thanh và nhận biết âm thanh phát ra từ đâu.',voice:'Đôi tai giúp chúng ta nghe âm thanh xung quanh.'},
+ {emoji:'👃',name:'Khứu giác – Cái mũi',desc:'Cái mũi giúp chúng ta ngửi và phân biệt các mùi khác nhau.',voice:'Cái mũi giúp chúng ta ngửi và nhận biết mùi.'},
+ {emoji:'👅',name:'Vị giác – Cái lưỡi',desc:'Lưỡi giúp chúng ta nếm thức ăn và nhận biết các vị như ngọt, chua, mặn, đắng.',voice:'Lưỡi giúp chúng ta nếm và nhận biết vị của thức ăn.'},
+ {emoji:'✋',name:'Xúc giác – Làn da',desc:'Làn da giúp chúng ta cảm nhận khi chạm vào đồ vật, như nóng, lạnh, mềm, cứng hoặc nhẵn, sần sùi.',voice:'Làn da giúp chúng ta cảm nhận khi chạm vào mọi vật.'}
+];
+ 
+let musicCtx=null,musicTimer=null,musicOn=false,musicStep=0;
+function toggleMusic(){
+ const btn=document.getElementById('musicToggle');
+ if(musicOn){stopMusic();btn.textContent='🎵 Bật nhạc';return}
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  musicCtx=new AC();musicOn=true;btn.textContent='🔇 Tắt nhạc';
+  const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46,523.25,587.33,659.25,587.33,493.88,587.33,659.25,523.25];
+  const play=()=>{if(!musicOn)return;const t=musicCtx.currentTime;const osc=musicCtx.createOscillator(),gain=musicCtx.createGain();
+   osc.type='sine';osc.frequency.value=notes[musicStep%notes.length];gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.035,t+.035);gain.gain.exponentialRampToValueAtTime(.0001,t+.34);osc.connect(gain);gain.connect(musicCtx.destination);osc.start(t);osc.stop(t+.36);musicStep++;
+  };
+  play();musicTimer=setInterval(play,390);
+ }catch(e){btn.textContent='🎵 Nhạc không hỗ trợ'}
+}
+function stopMusic(){musicOn=false;if(musicTimer)clearInterval(musicTimer);musicTimer=null;if(musicCtx){musicCtx.close();musicCtx=null}}
+
+function startLesson(){document.getElementById('landing').style.display='none';document.getElementById('learningSite').style.display='block';showPage('lesson');window.scrollTo({top:0,behavior:'smooth'});say('Chào mừng bạn đến với bài học khám phá các giác quan!')}
+function goHome(){document.getElementById('learningSite').style.display='none';document.getElementById('landing').style.display='flex';window.scrollTo({top:0,behavior:'smooth'})}
+function showPage(name){document.querySelectorAll('.screen').forEach(x=>x.style.display='none');document.getElementById('page-'+name).style.display='block';document.querySelectorAll('.main-nav button').forEach(x=>x.classList.remove('active'));let nav=document.getElementById('nav-'+name);if(nav)nav.classList.add('active');closeGames();window.scrollTo({top:0,behavior:'smooth'});if(name==='challenge'&&!raceStarted)document.getElementById('startRace').style.display='inline-block'}
+function tapModel(i){document.querySelectorAll('.hotspot').forEach(x=>x.classList.remove('selected'));document.querySelector(`.hotspot[data-sense="${i}"]`).classList.add('selected');let s=senseData[i];document.getElementById('modelInfo').innerHTML=`<div class="bigemoji">${s.emoji}</div><h3>${s.name}</h3><p>${s.desc}</p><button class="sound" onclick="say('${s.voice}')">🔊 Nghe Thỏ Bông</button>`;playTone(600+i*55,.13);addScore(1)}
+function playTone(f=500,d=.1){try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start();o.stop(c.currentTime+d)}catch(e){}}
+function say(t){if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.rate=.9;speechSynthesis.speak(u)}else alert(t);playTone(580,.08)}
+function birdSound(){say('Chim hót líu lo! Chíp chíp chíp!')}
+function addScore(n){score+=n;document.getElementById('score').textContent=score}
+function closeGames(){document.querySelectorAll('.game').forEach(x=>x.style.display='none')}
+function openGame(id){document.getElementById(id).style.display='block';document.getElementById(id).scrollIntoView({behavior:'smooth',block:'center'});if(id==='quiz')renderQuiz();if(id==='match')renderMatch();if(id==='soundGame')renderSoundGame()}
+const quiz=[
+ {q:'Em nhìn thấy đèn giao thông có màu xanh, đỏ và vàng. Em dùng giác quan nào?',a:['Thị giác','Khứu giác','Vị giác'],c:0},
+ {q:'Em nghe tiếng còi xe vang lên ngoài đường. Em dùng bộ phận nào?',a:['Đôi mắt','Đôi tai','Cái lưỡi'],c:1},
+ {q:'Em phát hiện mùi khói bay vào phòng. Bộ phận nào giúp em nhận ra mùi đó?',a:['Cái mũi','Bàn chân','Đôi tai'],c:0},
+ {q:'Khi ăn canh, em nhận ra món ăn có vị mặn. Em dùng gì?',a:['Đôi mắt','Làn da','Cái lưỡi'],c:2},
+ {q:'Em chạm tay vào chiếc áo len và thấy hơi ráp. Em cảm nhận bằng gì?',a:['Làn da','Cái mũi','Đôi tai'],c:0}
+];
+function renderQuiz(){let q=quiz[quizIndex%quiz.length];document.getElementById('qtext').textContent=q.q;document.getElementById('qbar').style.width=(quizIndex/quiz.length*100)+'%';document.getElementById('qfeedback').textContent='';document.getElementById('qchoices').innerHTML=q.a.map((x,i)=>`<button class="choice" onclick="answerQuiz(${i})">${x}</button>`).join('')}
+function answerQuiz(i){let q=quiz[quizIndex%quiz.length],f=document.getElementById('qfeedback');if(i===q.c){f.textContent='🎉 Chính xác! Bạn nhận được 10 sao.';f.style.color='#27965b';playTone(760,.16);addScore(10);quizIndex++;if(quizIndex>=quiz.length){f.textContent='🏆 Hoàn thành trò chơi! Bạn thật giỏi!';document.getElementById('qchoices').innerHTML='<button class="btn green" onclick="quizIndex=0;renderQuiz()">Chơi lại</button>'}else setTimeout(renderQuiz,900)}else{f.textContent='🌱 Chưa đúng rồi, thử lại nhé!';f.style.color='#d45c78';playTone(220,.18)}}
+const pairLeft=[
+ {id:0,pic:'👀',caption:'Đôi mắt'},
+ {id:1,pic:'👂',caption:'Đôi tai'},
+ {id:2,pic:'👃',caption:'Cái mũi'},
+ {id:3,pic:'👅',caption:'Cái lưỡi'},
+ {id:4,pic:'✋',caption:'Làn da'}
+];
+const pairRight=[
+ {id:0,pic:'🌈',caption:'Nhìn cầu vồng'},
+ {id:1,pic:'🎵',caption:'Nghe tiếng nhạc'},
+ {id:2,pic:'🌸',caption:'Ngửi hương hoa'},
+ {id:3,pic:'🍋',caption:'Nếm vị thức ăn'},
+ {id:4,pic:'🧸',caption:'Chạm đồ vật'}
+];
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function renderMatch(){
+ selectedLeft=null;matched=[];
+ document.getElementById('mfeedback').textContent='';
+ const leftMixed=shuffle(pairLeft),rightMixed=shuffle(pairRight);
+ document.getElementById('leftPairs').innerHTML=leftMixed.map(x=>`<button class="choice match-card" id="l${x.id}" onclick="pickLeft(${x.id})"><span class="picture">${x.pic}</span><span class="picture-caption">${x.caption}</span></button>`).join('');
+ document.getElementById('rightPairs').innerHTML=rightMixed.map(x=>`<button class="choice match-card" id="r${x.id}" onclick="pickRight(${x.id})"><span class="picture">${x.pic}</span><span class="picture-caption">${x.caption}</span></button>`).join('');
+}
+function pickLeft(i){
+ if(matched.includes(i))return;
+ selectedLeft=i;
+ document.querySelectorAll('#leftPairs button').forEach(b=>b.style.outline='');
+ document.getElementById('l'+i).style.outline='3px solid #8292dc';
+ document.getElementById('mfeedback').textContent='Em đã chọn '+pairLeft.find(x=>x.id===i).caption+'. Hãy tìm hình phù hợp nhé!';
+}
+function pickRight(i){
+ if(selectedLeft===null){document.getElementById('mfeedback').textContent='Em hãy chọn một giác quan ở cột bên trái trước nhé!';return}
+ let f=document.getElementById('mfeedback');
+ if(selectedLeft===i){
+  matched.push(i);
+  document.getElementById('l'+i).classList.add('correct');
+  document.getElementById('r'+i).classList.add('correct');
+  document.getElementById('l'+i).disabled=true;document.getElementById('r'+i).disabled=true;
+  addScore(5);playTone(700,.1);f.textContent='✨ Ghép chính xác rồi!';
+  if(matched.length===5)f.textContent='🏆 Xuất sắc! Em đã ghép đúng cả 5 cặp!';
+ }else{f.textContent='Chưa đúng rồi. Em thử tìm chức năng khác nhé!';playTone(230,.12)}
+ selectedLeft=null;
+ document.querySelectorAll('#leftPairs button').forEach(b=>b.style.outline='');
+}
+const soundQs=[
+ {clue:'Tiếng “meo meo” vang lên từ góc sân.',voice:'Meo meo, meo meo!',q:'Âm thanh này có thể phát ra từ đâu?',a:['🐱 Chú mèo','🥁 Chiếc trống','🫖 Ấm nước'],c:0},
+ {clue:'Tiếng “leng keng” của vật nhỏ va vào nhau.',voice:'Leng keng, leng keng!',q:'Em đoán âm thanh phát ra từ đâu?',a:['📖 Quyển sách','🔑 Chùm chìa khóa','⚽ Quả bóng'],c:1},
+ {clue:'Tiếng “tùng tùng” vang lên đều đều.',voice:'Tùng tùng tùng!',q:'Âm thanh này thường phát ra từ đâu?',a:['🥁 Cái trống','🌼 Bông hoa','🧣 Chiếc khăn'],c:0},
+ {clue:'Tiếng nước chảy róc rách.',voice:'Róc rách, róc rách!',q:'Em nghe thấy âm thanh gì?',a:['💧 Nước chảy','📄 Giấy xé','👏 Vỗ tay'],c:0},
+ {clue:'Tiếng “rì rào” khi gió thổi qua tán lá.',voice:'Rì rào, rì rào!',q:'Âm thanh này gợi đến điều gì?',a:['🔔 Chuông reo','🍃 Gió qua lá','👣 Bước chân'],c:1}
+];
+function renderSoundGame(){
+ soundAnswered=false;const q=soundQs[soundIndex];
+ document.getElementById('soundQuestion').textContent=q.q;
+ document.getElementById('soundBar').style.width=(soundIndex/soundQs.length*100)+'%';
+ document.getElementById('soundFeedback').textContent='';
+ document.getElementById('soundChoices').innerHTML=q.a.map((a,i)=>`<button class="choice" onclick="answerSound(${i})">${a}</button>`).join('');
+}
+function playSoundClue(){const q=soundQs[soundIndex];say(q.voice)}
+function answerSound(i){
+ if(soundAnswered)return;const q=soundQs[soundIndex],f=document.getElementById('soundFeedback');
+ if(i!==q.c){f.textContent='Chưa đúng rồi, nghe lại gợi ý và thử nhé!';return}
+ soundAnswered=true;addScore(8);playTone(780,.15);f.textContent='🎉 Chính xác! Em có đôi tai rất tinh!';
+ document.getElementById('soundChoices').innerHTML='';
+ soundIndex++;
+ if(soundIndex>=soundQs.length){document.getElementById('soundBar').style.width='100%';f.textContent='🏆 Em đã hoàn thành trò chơi Tai thính đoán tài!';document.getElementById('soundChoices').innerHTML='<button class="btn green" onclick="soundIndex=0;renderSoundGame()">Chơi lại</button>'}
+ else setTimeout(renderSoundGame,1100);
+}
+const raceQs=[
+ {q:'Chặng 1: Bạn nhỏ nhìn lên bảng và đọc được dòng chữ cô giáo viết. Bạn ấy dùng gì?',a:['Đôi mắt','Cái mũi','Làn da'],c:0},
+ {q:'Chặng 2: Một chiếc chuông gió khẽ ngân nga trước hiên nhà. Em nghe bằng gì?',a:['Cái lưỡi','Đôi tai','Đôi mắt'],c:1},
+ {q:'Chặng 3: Em nhận ra mùi vỏ cam vừa bóc. Bộ phận nào giúp em?',a:['Bàn tay','Cái mũi','Đôi tai'],c:1},
+ {q:'Chặng 4: Em nếm một thìa mật ong và thấy ngọt. Em dùng bộ phận nào?',a:['Cái lưỡi','Đôi mắt','Đôi tai'],c:0},
+ {q:'Chặng 5: Em đặt tay lên chiếc gối và cảm thấy êm, mềm. Em cảm nhận bằng gì?',a:['Cái mũi','Làn da','Đôi tai'],c:1}
+];
+function startRace(){raceStarted=true;raceIndex=0;document.getElementById('startRace').style.display='none';document.getElementById('challengeScore').textContent='0';renderRace()}
+function renderRace(){let r=raceQs[raceIndex];document.getElementById('rtext').textContent=r.q;document.getElementById('raceStep').textContent=`Chặng ${raceIndex+1}/5 – Vượt qua chướng ngại vật!`;document.getElementById('rbar').style.width=(raceIndex/raceQs.length*100)+'%';document.getElementById('rfeedback').textContent='';document.getElementById('rchoices').innerHTML=r.a.map((x,i)=>`<button class="choice" onclick="answerRace(${i})">${x}</button>`).join('')}
+function answerRace(i){let r=raceQs[raceIndex],f=document.getElementById('rfeedback');if(i===r.c){addScore(10);document.getElementById('challengeScore').textContent=Number(document.getElementById('challengeScore').textContent)+10;playTone(780,.14);raceIndex++;if(raceIndex>=raceQs.length){document.getElementById('rbar').style.width='100%';document.getElementById('raceStep').textContent='🏁 Đã về đích!';document.getElementById('rtext').textContent='Chúc mừng nhà thám hiểm giác quan!';f.textContent='Bạn đã vượt qua cả 5 chặng và nhận huy hiệu Nhà thám hiểm!';document.getElementById('rchoices').innerHTML='';document.getElementById('b1').classList.remove('lock');document.getElementById('b2').classList.remove('lock');document.getElementById('b3').classList.remove('lock');document.getElementById('b4').classList.remove('lock');document.getElementById('startRace').style.display='inline-block';document.getElementById('startRace').textContent='Chơi thử thách lần nữa ↻'}else{f.textContent='⭐ Chính xác! Thỏ Bông vượt qua chướng ngại vật.';setTimeout(renderRace,850)}}else{f.textContent='🐰 Chưa đúng rồi, suy nghĩ thêm và thử lại nhé!';playTone(210,.15)}}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('loginOverlay').style.display!=='none')loginStudent()});
+</script></body></html>
